@@ -1,0 +1,19 @@
+# Cube-I/O environment: reads the AVIRIS-NG netCDF/HDF5 cubes (h5py). Used by 01_reference_table/*,
+# 03_sensor_operators/mnf_noise_v01.py and srf_weights_v01/v02.py, the worker subprocess of
+# 05_prediction/classify_hypercube_v_1_1_1.py (path in config: cube_io_python), 08_reference_data_checks/c18_heterogeneity_v01.py
+# and qc_mask_v01.py. Versions as installed in the environment that produced the thesis results (Python 3.8.19).
+# python==3.8.19
+numpy==1.24.4
+pandas==1.5.3
+scikit-learn==1.3.2
+scipy==1.10.1
+joblib==1.4.0
+h5py==3.9.0
+pyproj==3.5.0
+geopandas==0.13.2
+fiona==1.9.4
+shapely==2.0.1
+rasterio==1.3.7
+matplotlib==3.7.3
+openpyxl==3.1.2        # srf_weights_v01 / test_srf_v01 read the ESA Sentinel-2 SRF workbook
+# GDAL 3.7.0 (conda-forge) was installed in this environment as a rasterio/fiona dependency.

@@ -1,0 +1,39 @@
+# Paths used by every script (read by common/config.py). PLACEHOLDERS ONLY: copy this file to config.local.yaml
+# (git-ignored) and fill in your own paths. Relative paths resolve against the repository root.
+paths:
+  # --- input data -----------------------------------------------------------------------------------------
+  cubes_dir: <folder with the AVIRIS-NG L2A reflectance cubes (*.nc), BioSCape 2023, ORNL DAAC>
+  test_cubes_dir: <small folder with a few cubes for development runs>
+  sample_points: <reference point shapefile, original version (not public)>
+  sample_points_vhr: <reference point shapefile after the VHR review (not public)>
+  aerials_dir: <NGI rectified aerial photographs, 0.5 m RGB GeoTIFFs (figures R2, M1 only)>
+  admin_boundaries_dir: <South African administrative boundaries (zaf_admin1.shp etc.)>
+  quicklooks_dir: <AVIRIS-NG flight-line footprints (quicklooks_merged*.shp)>
+  inclusion_mask: <inclusion-mask GeoTIFF (display only; figure M1)>
+  srf_sources_dir: <third-party spectral response files; only to rebuild the SRF weights, see README>
+  # --- products written by this pipeline -----------------------------------------------------------------
+  tables_dir: data/tables              # training tables v01-v05 (+ extraction cache via work_dir)
+  splits_dir: data/splits              # split_metadata_v01/v02.json
+  scoring_dir: outputs/scoring         # control_16 training runs (models, results.json)
+  outputs_dir: outputs/runs            # prediction, statistics, importance, reference-data runs
+  figures_dir: outputs/figures         # thesis figures (ch3, ch4, discussion)
+  work_dir: outputs/work               # caches, diagnostic CSV / PNG
+  # --- environment -----------------------------------------------------------------------------------------
+  cube_io_python: <python executable of the cube-I/O environment (requirements-cube-io.txt)>
+
+# Run folders behind the thesis results (names created by the scripts; change only to point at your own runs).
+runs:
+  control16: control_16_20261118_v01_full_20261118_233920
+  fold_pipelines: control_16_20261118_v01_full_20261118_233920_fold_pipelines_v01
+  points_full: points_full_20261119_025531
+  map_full: map_full
+  stats: stats_v01_20261119_183806
+  date_confound: date_confound_v01_20261119_183935
+  date_confound_ci: date_confound_ci_v01_20261120_000100
+  mnf_denoise: mnf_denoise_v01_20261119_172046
+  importance: importance_v01_20261119_232002
+  ica_structure: ica_structure_v01_20261119_233249
+  reference_checks: phase6_quick_v01_20261122_151257
+  c18_scores: c18_heterogeneity_v01_20261122_154946
+  c18_analysis: c18_analysis_v01_20261122_170809
+  c19_proposals: phase6_c19_proposals_v01_20261122_171223

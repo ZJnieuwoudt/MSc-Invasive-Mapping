@@ -1,0 +1,52 @@
+# Local configuration with real paths (never commit)
+config.local.yaml
+*.local.yaml
+.env
+.env.*
+
+# Data and outputs (none of these belong in the repository)
+data/
+outputs/
+cache/
+*.nc
+*.h5
+*.csv
+*.parquet
+*.joblib
+*.pkl
+*.tif
+*.tiff
+*.TIF
+*.tfw
+*.sid
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.gpkg
+*.xlsx
+*.zip
+*.png
+*.pdf
+*.qml
+mnf_noise_ckpt/
+
+# Derived artefacts that ARE part of the repository (small, needed to reproduce the results)
+!common/*.npz
+!common/*.json
+
+# Python / Jupyter / editors
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv*/
+venv*/
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
