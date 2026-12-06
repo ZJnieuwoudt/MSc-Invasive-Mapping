@@ -19,7 +19,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 SCRIPTS = ["fig_R1_sample_map_v02.py", "fig_R2_class_examples_v01.py", "fig_R3_heterogeneity_v01.py",
-           "fig_R4_nn_distance_v01.py", "fig_M1_map_excerpts_v01.py"]
+           "fig_R4_nn_distance_v01.py", "fig_M1_map_excerpts_v02.py"]
 ROLES = {"08_reference_data_checks": "computation run (reference-data checks)"}
 
 

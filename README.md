@@ -198,7 +198,7 @@ Thesis figure and table numbers refer to the final thesis.
 | Figure 4.4 | R3 | Spectral heterogeneity and accuracy by heterogeneity | `fig_R3_heterogeneity_v01.py` (data: `08_reference_data_checks/c18_*`) |
 | Figure 4.5 | C2 | Simulated sensors at their own pixel size | `fig_C2_*_v01.py` |
 | Figure 4.6 | C4 | MNF denoising | `fig_C4_*_v01.py` (data: `mnf_denoise_eval_v01.py`) |
-| Figures 4.7–4.9, Appendix Figures B.1–B.2 | M1 | Map excerpts X1, X3, X4 (Chapter 4) and X5, X6 (Appendix B) | `fig_M1_map_excerpts_v01.py` (areas: `c19_proposals_v01.py`) |
+| Figures 4.7–4.9, Appendix Figures B.1–B.2 | M1 | Map excerpts X1, X2, X3 (Chapter 4) and X4, X5 (Appendix B) | `fig_M1_map_excerpts_v02.py` (areas: `c19_proposals_v01.py`; proposal IDs X1, X3, X4, X5, X6 are shown as X1–X5) |
 | Appendix Figure A.2 | A2b | Raw component coefficients | `fig_A2_component_spectra_v01.py` |
 | Appendix Figure A.3 | D1 | Acquisition-date confound | `fig_D1_date_confound_v01.py` (data: `date_confound_v01.py`, `date_confound_ci_v01.py`) |
 
@@ -224,4 +224,6 @@ Figures 1.1, 1.2, 2.1, 2.2, 3.2 and 3.3 are maps and explanatory diagrams drawn 
 
 ## Licence
 
-See `LICENSE` (to be decided). The reference data and other input datasets are not covered by it.
+The code is released under the MIT License (see `LICENSE`). The licence covers the code and the small derived artefacts in `common/`, but not the input datasets:
+- The reference data (sample points, training tables, splits) and other input datasets are not covered by it and are not distributed here.
+- The AVIRIS-NG cubes and the third-party spectral response files remain under their providers' terms.

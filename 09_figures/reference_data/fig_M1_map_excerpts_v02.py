@@ -3,6 +3,10 @@ AB FE all (highest native BA in Phase 4, D8) and PCA at native / 10 / 30 / 60 m.
 2026-11-22 from phase6_c19_proposals_v01_20261122_171223: X1, X3, X4, X5, X6 (1.5 km x 1.5 km, one cube each, D9).
 Two versions per area: _masked (main; inclusion mask shown, display only) and _unmasked.
 
+v02 (2026-12-06): excerpt IDs renumbered to match the thesis text, without a gap: proposal X1->X1, X3->X2, X4->X3,
+X5->X4, X6->X5 (titles, captions, file names and the data CSV; column proposal_area keeps the proposal ID).
+Rendering otherwise as v01. Output goes to a NEW run folder <outputs_dir>/fig_M1_excerpts_v02_<timestamp>/.
+
 Pixel categories: classes 0-5 (palette), 6 Unclassified (#BBBBBB), 255 NoData inside the AVIRIS-NG footprint union =
 outside this flight line (white, grey hatch), outside the footprint union = no AVIRIS-NG coverage (dark grey);
 masked version: pixels whose inclusion-mask value (nearest 10 m mask pixel at the pixel / cell centre) is 0 are
@@ -31,7 +35,8 @@ from common import figstyle_v01 as S  # noqa: E402
 from common.preprocessing import reproject_points  # noqa: E402
 
 PROPOSALS = D.OUT_ROOT / D.C.run("c19_proposals") / "c19_proposals_v01.csv"
-AREAS = ["X1", "X3", "X4", "X5", "X6"]
+AREAS = ["X1", "X3", "X4", "X5", "X6"]                 # proposal IDs (rows of the proposals table)
+THESIS_ID = {"X1": "X1", "X3": "X2", "X4": "X3", "X5": "X4", "X6": "X5"}   # v02: IDs used in the thesis
 WIN = 1500.0
 MODELS = ["AB FE all", "PCA"]
 RES = ["native", "10m", "30m", "60m"]
@@ -189,7 +194,11 @@ def main():
     pts = D.points().set_index("TARGET_FID")
     dis = gpd.read_file(D.QL / "quicklooks_merged_disolved.shp")
     pal = palette()
+    from datetime import datetime
+    out_dir = D.OUT_ROOT / f"fig_M1_excerpts_v02_{datetime.now():%Y%m%d_%H%M%S}"
+    out_dir.mkdir(parents=True, exist_ok=False)
     for area in AREAS:
+        label = THESIS_ID[area]
         r = pk.loc[area]
         crs = rasterio.crs.CRS.from_string(r.crs)
         D.check_grid(r.scid)
@@ -204,15 +213,15 @@ def main():
         train = d[(d.fold != 0)].drop_duplicates("row_id")
         assert hold.row_id.nunique() == r.n_holdout, (area, hold.row_id.nunique(), r.n_holdout)
         for masked in (True, False):
-            fig, data, counts, yrs, date, tiles = render(area, r, masked, hold, train, aviris, pal)
-            fig_id = f"fig_M1_excerpt_{area}_{'masked' if masked else 'unmasked'}_v01"
+            fig, data, counts, yrs, date, tiles = render(label, r, masked, hold, train, aviris, pal)
+            fig_id = f"fig_M1_excerpt_{label}_{'masked' if masked else 'unmasked'}_v02"
             gap = D.FLIGHT_YEAR - int(sorted(yrs.split(","))[0])
             nh = hold.row_id.nunique()
             c = counts.set_index(["model", "resolution"])
             acc = "; ".join(f"{m} {', '.join(f'{res} {100 * c.loc[(m, res), 'holdout_correct_share']:.0f} %' for res in RES)}"
                             for m in MODELS)
             cap = (
-                f"Map excerpt {area} ({r.cluster}; {WIN / 1000:.1f} km × {WIN / 1000:.1f} km; image cube {r.scid}, "
+                f"Map excerpt {label} ({r.cluster}; {WIN / 1000:.1f} km × {WIN / 1000:.1f} km; image cube {r.scid}, "
                 f"acquired {date}, native pixel {r.native_px_m:.1f} m). Left: NGI rectified aerial photograph "
                 f"({yrs}; {gap} years before the AVIRIS-NG flights), local 0.5 m RGB tiles warped bilinearly to the "
                 f"cube CRS and shown at 1 m for display, linear 1–99 % stretch. Right: classified maps of the final "
@@ -233,7 +242,8 @@ def main():
                 f"where the aerial tiles cover the area (Stellenbosch, Hessequa and Knysna–Tsitsikamma clusters). "
                 f"CRS {r.crs}; north up; scale bar 500 m.")
             out = pd.concat([data.assign(kind="point"), counts.assign(kind="panel")], ignore_index=True)
-            p = S.save_fig(fig, D.FIG_ROOT / "ch4", fig_id, out, cap,
+            out.insert(1, "proposal_area", area)
+            p = S.save_fig(fig, out_dir, fig_id, out, cap,
                            [D.CH4 / "predictions_rows.csv", D.MAPS / r.scid, PROPOSALS, D.MASK,
                             D.QL / "quicklooks_merged_disolved.shp"] + [f"NGI tile {t}" for t in tiles], __file__)
             print(p, nh, len(train))
